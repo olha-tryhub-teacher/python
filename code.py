@@ -1,29 +1,15 @@
-# Продовжи писати програму
-trainings = {
-    "Онбордінг":{
-        "відповідальний": "Григоров О. С.",
-        "теми": ["техніка безпеки", "робота в команді"],
-        "дата": "15.05"
-    },
-    "Підвищення кваліфікації":{
-        "відповідальний": "Череватий К. І.",
-        "теми": ["лідерство", "комп. грамотність"],
-        "дата": "20.11"
-    }
-}
+random_number = randint(1, 10)
 
-print("Тренінги ProTeam")
-print("1-назви тренінгів, 2-інфо про тренінг")
-answer = input("Номер дії, (off-вийти)")
-while answer != "off":
-    if answer == "1":
-        for key in trainings.keys():
-            print("-", key)
-    if answer == "2":
-        tr = input("Назва тренінга:")
-        if tr in trainings:
-            for value in trainings[tr].values():
-                print(value)
+while True:
+    answer = input("Вгадай число від 1 до 10:")
+    try:
+        answer = int(answer)
+        if answer < 1 or answer > 10:
+            print("Число має бути від 1 до 10.")
+        elif answer != random_number:
+            print("Спробуй ще раз")
         else:
-           print('Такого тренінгу не існує!')
-    answer = input("Номер дії, (off-вийти)")
+            print("Вітаю! Ви вгадали!")
+            break
+    except:
+        print("Помилка! Введіть число.")
